@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing — Lattice</title>
+  <meta name="description" content="Lattice pricing — free to start, simple usage-based pricing after the first million jobs." />
+  <link rel="canonical" href="https://temidayoxyz.github.io/lattice/pricing.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="kicker">Pricing</p>
+        <h1>Simple, usage-based</h1>
+        <p class="lede">The first million jobs each month are free, forever. After that, you pay a flat rate per million — no seats, no tiers, no surprise line items.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="plan-grid rv">
+          <div class="plan">
+            <span class="plan-name">Free</span>
+            <span class="plan-amount">$0</span>
+            <span class="plan-per">first 1M jobs/month, forever</span>
+            <ul>
+              <li>All SDKs and core features</li>
+              <li>30-day job history</li>
+              <li>Community support</li>
+              <li>1 project</li>
+            </ul>
+            <a class="btn btn-ghost" href="./contact.html">Start free</a>
+          </div>
+          <div class="plan plan--featured">
+            <span class="plan-name">Pro</span>
+            <span class="plan-amount">$25</span>
+            <span class="plan-per">per 1M jobs after the free tier</span>
+            <ul>
+              <li>Everything in Free</li>
+              <li>Unlimited projects and queues</li>
+              <li>90-day job history</li>
+              <li>Priority email support</li>
+              <li>Per-queue routing</li>
+            </ul>
+            <a class="btn btn-solid" href="./contact.html">Go Pro</a>
+          </div>
+          <div class="plan">
+            <span class="plan-name">Enterprise</span>
+            <span class="plan-amount">Custom</span>
+            <span class="plan-per">for teams with hard requirements</span>
+            <ul>
+              <li>Everything in Pro</li>
+              <li>Dedicated regions</li>
+              <li>SAML SSO and audit logs</li>
+              <li>99.99% SLA</li>
+              <li>Named support engineer</li>
+            </ul>
+            <a class="btn btn-ghost" href="./contact.html">Talk to us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">FAQ</p>
+          <h2>Questions, answered</h2>
+        </div>
+        <div class="faq-list rv">
+          <div class="faq-item">
+            <h3>What counts as a job?</h3>
+            <p>One dispatch that reaches a worker — including retries. A job retried twice counts as three jobs. Scheduling evaluations do not count.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I cap spending?</h3>
+            <p>Yes. Set a monthly job cap on any project. When the cap is reached, new dispatches fail fast with a clear error.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Where is data stored?</h3>
+            <p>Pro data lives in the region you choose (us-east-1, eu-west-1, or ap-southeast-1). Enterprise can request dedicated regions.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What happens to the free tier at scale?</h3>
+            <p>Nothing changes — the first million jobs are always free. Teams processing 5M jobs/month pay for 4M.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+  <script type="module" src="/src/pages/pricing.js"></script>
+</body>
+</html>

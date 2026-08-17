@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#F2F4F6"/>
+  <rect x="0" y="0" width="1200" height="12" fill="#12151A"/>
+
+  <path d="M120 180 H700 V210 H120 Z M120 220 H700 V250 H120 Z M120 260 H700 V290 H120 Z" fill="#12151A"/>
+  <rect x="120" y="180" width="90" height="30" fill="#B9E63D"/>
+
+  <text x="760" y="270" font-family="'Helvetica Neue', Arial, sans-serif" font-size="96" font-weight="700" fill="#12151A">Lattice</text>
+  <text x="764" y="320" font-family="'Courier New', monospace" font-size="20" fill="#1A5CFF" letter-spacing="6">BACKGROUND JOBS, DONE RIGHT</text>
+
+  <text x="120" y="440" font-family="'Courier New', monospace" font-size="20" fill="#4A525E">$ lattice deploy worker.js</text>
+  <text x="120" y="480" font-family="'Courier New', monospace" font-size="20" fill="#4A525E">→ Queue 'email' ready · 3 replicas · 0 waiting</text>
+  <text x="120" y="520" font-family="'Helvetica Neue', Arial, sans-serif" font-size="22" fill="#4A525E">Reliable queues, scheduling, and observability.</text>
+  <text x="120" y="560" font-family="'Courier New', monospace" font-size="14" fill="#8A93A0" letter-spacing="3">10B JOBS · 99.99% DELIVERY · 4,200 TEAMS</text>
+</svg>

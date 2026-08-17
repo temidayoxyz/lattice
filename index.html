@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lattice — Background Jobs, Done Right</title>
+  <meta name="description" content="Lattice is a background job platform for engineering teams. Reliable queues, scheduled tasks, and observability without the operational burden." />
+  <meta property="og:title" content="Lattice — Background Jobs, Done Right" />
+  <meta property="og:description" content="Queues, scheduling, and observability for production teams." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og-image.svg" />
+  <meta property="og:url" content="https://temidayoxyz.github.io/lattice/" />
+  <link rel="canonical" href="https://temidayoxyz.github.io/lattice/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader"></header>
+
+  <main>
+    <!-- 01 Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="badge">v2.0 — now with per-queue routing</p>
+            <h1>Background jobs,<br /><em>without the fear</em></h1>
+            <p class="lede">Lattice runs your queues, schedules, and retries so your team can ship features instead of operating infrastructure. Ten billion jobs processed, zero surprise outages.</p>
+            <div class="hero-actions">
+              <a class="btn btn-solid" href="./docs.html">Read the docs</a>
+              <a class="btn btn-ghost" href="./pricing.html">See pricing</a>
+            </div>
+            <p class="hero-footnote">Start free · No credit card · Deploy in 5 minutes</p>
+          </div>
+          <div class="terminal" role="img" aria-label="Example Lattice code showing queue dispatch, retries, and scheduling">
+            <div class="terminal-bar">
+              <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+              <span class="terminal-title">worker.js</span>
+            </div>
+            <pre class="terminal-body"><code><span class="c-comment">// Dispatch a job with three retries</span>
+<span class="c-key">const</span> job = <span class="c-fn">await</span> lattice.<span class="c-fn">dispatch</span>({
+  queue: <span class="c-str">'email'</span>,
+  task: <span class="c-str">'send_welcome'</span>,
+  payload: { userId: <span class="c-num">48219</span> },
+  retries: <span class="c-num">3</span>,
+  backoff: <span class="c-str">'exponential'</span>,
+});
+
+<span class="c-comment">// Schedule a weekly cleanup</span>
+<span class="c-fn">await</span> lattice.<span class="c-fn">schedule</span>({
+  cron: <span class="c-str">'0 3 * * 1'</span>,
+  task: <span class="c-str">'prune_sessions'</span>,
+});
+
+<span class="c-comment">// Every job is observable by default</span>
+<span class="c-key">const</span> status = <span class="c-fn">await</span> job.<span class="c-fn">status</span>();
+<span class="c-com">console</span>.<span class="c-fn">log</span>(status);
+<span class="c-com">// → { state: 'completed', latency: 42ms }</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Stats strip -->
+    <section class="stats-strip">
+      <div class="container stats-inner">
+        <div class="stat">
+          <span class="stat-val">10B+</span>
+          <span class="stat-label">jobs processed</span>
+        </div>
+        <div class="stat">
+          <span class="stat-val">99.99%</span>
+          <span class="stat-label">delivery guarantee</span>
+        </div>
+        <div class="stat">
+          <span class="stat-val">4,200</span>
+          <span class="stat-label">teams on Lattice</span>
+        </div>
+        <div class="stat">
+          <span class="stat-val">42ms</span>
+          <span class="stat-label">median first-attempt latency</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Why Lattice</p>
+          <h2>Everything a queue needs, nothing it doesn't</h2>
+          <p class="lede">We've been running queues in production for eight years. Lattice is the platform we wished existed — reliable, observable, and boring in the best way.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-cell">
+            <span class="feature-no">01</span>
+            <h3>At-least-once delivery</h3>
+            <p>Every job is acknowledged, persisted, and re-delivered until your worker confirms it. No silent losses, ever.</p>
+          </div>
+          <div class="feature-cell">
+            <span class="feature-no">02</span>
+            <h3>Exponential backoff</h3>
+            <p>Retries with jitter, per-queue limits, and dead-letter queues you can actually inspect from the dashboard.</p>
+          </div>
+          <div class="feature-cell">
+            <span class="feature-no">03</span>
+            <h3>Cron built in</h3>
+            <p>Schedule jobs with plain cron expressions. Timezone-aware, DST-safe, and visible in one calendar view.</p>
+          </div>
+          <div class="feature-cell">
+            <span class="feature-no">04</span>
+            <h3>Per-queue routing</h3>
+            <p>Route work to specific worker groups by queue, priority, or payload. Zero-config in most cases.</p>
+          </div>
+          <div class="feature-cell">
+            <span class="feature-no">05</span>
+            <h3>Trace every job</h3>
+            <p>Latency, attempts, and state changes for every job — with a 30-day history at no extra cost.</p>
+          </div>
+          <div class="feature-cell">
+            <span class="feature-no">06</span>
+            <h3>SDKs that fit</h3>
+            <p>First-party clients for Node, Python, Go, Ruby, and Elixir. Typed, tested, and documented.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Code / how it works -->
+    <section class="section section-dark">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">How it works</p>
+          <h2>Three lines to your first job</h2>
+        </div>
+        <div class="how-grid">
+          <div class="code-panel">
+            <div class="code-panel-bar">
+              <span class="terminal-title">terminal</span>
+            </div>
+            <pre class="code-body"><code><span class="c-muted">$</span> npm install @lattice/sdk
+<span class="c-muted">$</span> lattice init --token $LATTICE_TOKEN
+<span class="c-muted">→</span> Project created: acme-api (us-east-1)
+
+<span class="c-muted">$</span> lattice deploy worker.js
+<span class="c-muted">→</span> Worker registered: email · 3 replicas
+<span class="c-muted">→</span> Queue 'email' ready (0 jobs waiting)</code></pre>
+          </div>
+          <div class="how-steps">
+            <div class="step">
+              <span class="step-no">1</span>
+              <div>
+                <h3>Dispatch</h3>
+                <p>Send a job from anywhere in your stack. The SDK handles serialization and idempotency keys.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-no">2</span>
+              <div>
+                <h3>Execute</h3>
+                <p>Your worker pulls the job, runs it, and acks. If it crashes, Lattice redelivers with backoff.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-no">3</span>
+              <div>
+                <h3>Observe</h3>
+                <p>Every attempt is recorded. Watch throughput, latency, and failures in the live dashboard.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Numbers -->
+    <section class="section">
+      <div class="container">
+        <div class="numbers-grid">
+          <div class="number-cell">
+            <span class="number-val">10B</span>
+            <span class="number-label">jobs processed to date</span>
+          </div>
+          <div class="number-cell">
+            <span class="number-val">99.99%</span>
+            <span class="number-label">delivery SLA, measured quarterly</span>
+          </div>
+          <div class="number-cell">
+            <span class="number-val">8 yr</span>
+            <span class="number-label">running queues in production</span>
+          </div>
+          <div class="number-cell">
+            <span class="number-val">30 d</span>
+            <span class="number-label">job history included free</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Testimonials -->
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Teams</p>
+          <h2>What engineers say</h2>
+        </div>
+        <div class="testimonials">
+          <figure class="testimonial">
+            <blockquote>"We moved 40 million jobs off our self-hosted worker fleet onto Lattice in a weekend. The dashboard alone paid for it."</blockquote>
+            <figcaption>
+              <strong>Priya Nair</strong>
+              <span>Staff Engineer · Northwind Commerce</span>
+            </figcaption>
+          </figure>
+          <figure class="testimonial">
+            <blockquote>"The dead-letter queue inspection saved us a two-week debugging session. We could see the bad payloads immediately."</blockquote>
+            <figcaption>
+              <strong>Tom Okonkwo</strong>
+              <span>Platform Lead · Fjord Payments</span>
+            </figcaption>
+          </figure>
+          <figure class="testimonial">
+            <blockquote>"Lattice is the rare infrastructure that gets quieter as you scale. It just works, and the docs are honest."</blockquote>
+            <figcaption>
+              <strong>Anna Kowalski</strong>
+              <span>Engineering Manager · Relay Health</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Pricing teaser -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="kicker">Pricing</p>
+            <h2>Simple, usage-based</h2>
+          </div>
+          <a class="text-link" href="./pricing.html">Full pricing →</a>
+        </div>
+        <div class="price-grid">
+          <div class="price-cell price-cell--free">
+            <span class="price-name">Free</span>
+            <span class="price-amount">$0</span>
+            <span class="price-per">first 1M jobs/month</span>
+            <a class="btn btn-ghost" href="./pricing.html">Start free</a>
+          </div>
+          <div class="price-cell price-cell--pro">
+            <span class="price-name">Pro</span>
+            <span class="price-amount">$25</span>
+            <span class="price-per">per 1M jobs, after free tier</span>
+            <a class="btn btn-solid" href="./pricing.html">Go Pro</a>
+          </div>
+          <div class="price-cell">
+            <span class="price-name">Enterprise</span>
+            <span class="price-amount">Custom</span>
+            <span class="price-per">Dedicated regions, SSO, support</span>
+            <a class="btn btn-ghost" href="./pricing.html">Talk to us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 CTA -->
+    <section class="section section-dark">
+      <div class="container">
+        <div class="cta-panel">
+          <p class="kicker">Get started</p>
+          <h2>Your first job, in five minutes</h2>
+          <p class="lede">Create an account, install the SDK, and dispatch your first job before the coffee is ready.</p>
+          <form class="email-form" id="ctaForm" aria-label="Start with Lattice">
+            <input type="email" placeholder="you@company.com" required aria-label="Work email" />
+            <button type="submit" class="btn btn-solid">Start free</button>
+          </form>
+          <p class="form-note" id="formNote">No credit card required. 30-day history included.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+  <script type="module" src="/src/pages/home.js"></script>
+</body>
+</html>

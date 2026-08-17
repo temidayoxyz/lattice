@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation — Lattice</title>
+  <meta name="description" content="Lattice documentation — dispatch, scheduling, retries, and observability." />
+  <link rel="canonical" href="https://temidayoxyz.github.io/lattice/docs.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="kicker">Documentation</p>
+        <h1>Get started in five minutes</h1>
+        <p class="lede">Install the SDK, create a project, and dispatch your first job. The full reference is in the docs hub — this page covers the essentials.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="docs-grid">
+          <nav class="docs-nav" aria-label="Documentation sections">
+            <ul>
+              <li><a href="#install" class="active">Install</a></li>
+              <li><a href="#dispatch">Dispatch</a></li>
+              <li><a href="#schedule">Scheduling</a></li>
+              <li><a href="#retries">Retries</a></li>
+              <li><a href="#observe">Observability</a></li>
+            </ul>
+          </nav>
+
+          <div>
+            <section class="docs-section" id="install">
+              <h2>Install</h2>
+              <p>The Lattice SDK is a single dependency for each supported language. No separate worker process, no sidecar, no configuration file required.</p>
+              <pre><code><span class="c-muted">$</span> npm install @lattice/sdk
+<span class="c-muted">$</span> lattice init --token $LATTICE_TOKEN</code></pre>
+              <p>Supported: Node 18+, Python 3.9+, Go 1.21+, Ruby 3.1+, Elixir 1.14+.</p>
+            </section>
+
+            <section class="docs-section" id="dispatch">
+              <h2>Dispatch a job</h2>
+              <p>Jobs are plain data. Dispatch them from anywhere — an API handler, a webhook, or a scheduled task.</p>
+              <pre><code><span class="c-key">import</span> { lattice } <span class="c-key">from</span> <span class="c-str">'@lattice/sdk'</span>
+
+<span class="c-key">await</span> lattice.dispatch({
+  queue: <span class="c-str">'email'</span>,
+  task: <span class="c-str">'send_welcome'</span>,
+  payload: { userId: <span class="c-num">48219</span> },
+});</code></pre>
+            </section>
+
+            <section class="docs-section" id="schedule">
+              <h2>Scheduling</h2>
+              <p>Cron expressions are evaluated in the queue's timezone. DST transitions are handled by skipping the ambiguous hour.</p>
+              <pre><code><span class="c-key">await</span> lattice.schedule({
+  cron: <span class="c-str">'0 3 * * 1'</span>,
+  task: <span class="c-str">'prune_sessions'</span>,
+  timezone: <span class="c-str">'Europe/Oslo'</span>,
+});</code></pre>
+            </section>
+
+            <section class="docs-section" id="retries">
+              <h2>Retries</h2>
+              <p>Retries are per-job, with exponential backoff and full jitter by default. Dead-letter queues hold everything that exhausted its attempts.</p>
+              <pre><code><span class="c-key">await</span> lattice.dispatch({
+  queue: <span class="c-str">'billing'</span>,
+  task: <span class="c-str">'charge_card'</span>,
+  payload: { invoiceId: <span class="c-str">'INV-2041'</span> },
+  retries: <span class="c-num">5</span>,
+  backoff: <span class="c-str">'exponential'</span>,
+  maxDelay: <span class="c-str">'1h'</span>,
+});</code></pre>
+            </section>
+
+            <section class="docs-section" id="observe">
+              <h2>Observability</h2>
+              <p>Every job records its state transitions. Query the API or the dashboard — both use the same data.</p>
+              <pre><code><span class="c-key">const</span> stats = <span class="c-key">await</span> lattice.queues.stats(<span class="c-str">'email'</span>);
+<span class="c-com">// → { waiting: 12, running: 3, failed: 1, completed7d: 48210 }</span></code></pre>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+  <script type="module" src="/src/pages/docs.js"></script>
+</body>
+</html>

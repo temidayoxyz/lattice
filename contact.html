@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Lattice</title>
+  <meta name="description" content="Contact Lattice — sales, support, and everything else." />
+  <link rel="canonical" href="https://temidayoxyz.github.io/lattice/contact.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="kicker">Contact</p>
+        <h1>Talk to a human</h1>
+        <p class="lede">Sales, support, or just a question about queues — write to us and a real person will reply within one business day.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info rv">
+            <dl>
+              <div class="row">
+                <dt>Sales</dt>
+                <dd><a href="mailto:sales@lattice.dev">sales@lattice.dev</a></dd>
+              </div>
+              <div class="row">
+                <dt>Support</dt>
+                <dd><a href="mailto:support@lattice.dev">support@lattice.dev</a></dd>
+              </div>
+              <div class="row">
+                <dt>Press</dt>
+                <dd><a href="mailto:press@lattice.dev">press@lattice.dev</a></dd>
+              </div>
+              <div class="row">
+                <dt>Office</dt>
+                <dd>300 Brannan St, Suite 400<br />San Francisco, CA 94107</dd>
+              </div>
+              <div class="row">
+                <dt>Status</dt>
+                <dd><a href="https://status.lattice.dev" target="_blank" rel="noopener noreferrer">status.lattice.dev</a></dd>
+              </div>
+            </dl>
+          </div>
+
+          <form class="contact-form rv" id="contactForm" aria-label="Contact form">
+            <div>
+              <label for="cf-name">Name</label>
+              <input id="cf-name" type="text" required autocomplete="name" />
+            </div>
+            <div>
+              <label for="cf-email">Email</label>
+              <input id="cf-email" type="email" required autocomplete="email" />
+            </div>
+            <div>
+              <label for="cf-type">Topic</label>
+              <select id="cf-type">
+                <option value="sales">Sales</option>
+                <option value="support">Support</option>
+                <option value="billing">Billing</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" placeholder="How can we help?" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-solid" style="justify-self:start">Send message</button>
+            <p class="form-note">We reply within one business day.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+  <script type="module" src="/src/pages/contact.js"></script>
+</body>
+</html>
