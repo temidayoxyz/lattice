@@ -1172,3 +1172,71 @@ ul { list-style: none; }
 .contact-form textarea { min-height: 130px; resize: vertical; }
 
 .form-note { font-size: 0.78rem; color: var(--ink-mute); }
+
+/* ── Homepage hero: terminal-first ── */
+
+.hero--terminal {
+  padding: calc(64px + clamp(2rem, 4vw, 3.5rem)) 0 clamp(2rem, 4vw, 3rem);
+  border-bottom: none;
+  background: var(--canvas);
+}
+
+.hero--terminal .hero-grid {
+  display: block;
+}
+
+.hero--terminal .hero-copy {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  column-gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.hero--terminal .hero-copy h1 {
+  grid-column: 1;
+  font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+  margin-bottom: 0;
+}
+
+.hero--terminal .hero-side {
+  grid-column: 2;
+  padding-top: 0.35rem;
+}
+
+.hero--terminal .hero-copy .lede {
+  margin-bottom: 1.5rem;
+}
+
+.hero--terminal .hero-actions {
+  margin-bottom: 0.9rem;
+}
+
+.hero--terminal .terminal {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.hero--terminal .terminal-body {
+  padding: 1.25rem 1.5rem;
+}
+
+.hero--terminal .terminal-body code {
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 860px) {
+  .hero--terminal .hero-copy {
+    grid-template-columns: 1fr;
+  }
+
+  .hero--terminal .hero-copy h1 {
+    margin-bottom: 1.25rem;
+  }
+
+  .hero--terminal .hero-side {
+    grid-column: 1;
+    padding-top: 0;
+  }
+}
