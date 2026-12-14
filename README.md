@@ -9,7 +9,7 @@ Lattice is a fictional background job platform — queues, scheduling, retries, 
 ## Design Direction
 
 - **Visual style**: Technical engineering — terminal panels, dense data, light canvas
-- **Typography**: Inter Tight (compact grotesque) + JetBrains Mono (code)
+- **Typography**: Figtree (compact grotesque) + JetBrains Mono (code)
 - **Palette**: Canvas `#F2F4F6`, Ink `#12151A`, Volt `#B9E63D`, Blue `#1A5CFF`
 - **Imagery**: None — code blocks and terminal compositions
 - **Motion**: Subtle scroll reveals

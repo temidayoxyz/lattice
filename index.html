@@ -89,37 +89,31 @@
       <div class="container">
         <div class="section-head">
           
-          <h2>Everything a queue needs, nothing it doesn't</h2>
-          <p class="lede">We've been running queues in production for eight years. Lattice is the platform we wished existed — reliable, observable, and boring in the best way.</p>
+          <h2>Delivery, retries, scheduling, and tracing</h2>
+          <p class="lede">We've been running queues in production for eight years. Lattice is the platform we wished existed: observable, and boring in the best way.</p>
         </div>
         <div class="features-grid">
           <div class="feature-cell">
-            <span class="feature-no">01</span>
             <h3>At-least-once delivery</h3>
             <p>Every job is acknowledged, persisted, and re-delivered until your worker confirms it. No silent losses, ever.</p>
           </div>
           <div class="feature-cell">
-            <span class="feature-no">02</span>
             <h3>Exponential backoff</h3>
             <p>Retries with jitter, per-queue limits, and dead-letter queues you can actually inspect from the dashboard.</p>
           </div>
           <div class="feature-cell">
-            <span class="feature-no">03</span>
             <h3>Cron built in</h3>
             <p>Schedule jobs with plain cron expressions. Timezone-aware, DST-safe, and visible in one calendar view.</p>
           </div>
           <div class="feature-cell">
-            <span class="feature-no">04</span>
             <h3>Per-queue routing</h3>
             <p>Route work to specific worker groups by queue, priority, or payload. Zero-config in most cases.</p>
           </div>
           <div class="feature-cell">
-            <span class="feature-no">05</span>
             <h3>Trace every job</h3>
             <p>Latency, attempts, and state changes for every job — with a 30-day history at no extra cost.</p>
           </div>
           <div class="feature-cell">
-            <span class="feature-no">06</span>
             <h3>SDKs that fit</h3>
             <p>First-party clients for Node, Python, Go, Ruby, and Elixir. Typed, tested, and documented.</p>
           </div>
@@ -144,7 +138,7 @@
 <span class="c-muted">→</span> Project created: acme-api (us-east-1)
 
 <span class="c-muted">$</span> lattice deploy worker.js
-<span class="c-muted">→</span> Worker registered: email · 3 replicas
+<span class="c-muted">→</span> Worker registered: email, 3 replicas
 <span class="c-muted">→</span> Queue 'email' ready (0 jobs waiting)</code></pre>
           </div>
           <div class="how-steps">
@@ -221,7 +215,7 @@
             </figcaption>
           </figure>
           <figure class="testimonial">
-            <blockquote>"Lattice is the rare infrastructure that gets quieter as you scale. It just works, and the docs are honest."</blockquote>
+            <blockquote>"Lattice is the rare infrastructure that gets quieter as you scale. The docs are honest."</blockquote>
             <figcaption>
               <strong>Anna Kowalski</strong>
               <span>Engineering Manager, Relay Health</span>
@@ -270,7 +264,7 @@
         <div class="cta-panel">
           
           <h2>Your first job, in five minutes</h2>
-          <p class="lede">Create an account, install the SDK, and dispatch your first job before the coffee is ready.</p>
+          <p class="lede">Create an account, install the SDK, and dispatch your first job.</p>
           <form class="email-form" id="ctaForm" aria-label="Start with Lattice">
             <input type="email" placeholder="you@company.com" required aria-label="Work email" />
             <button type="submit" class="btn btn-solid">Start free</button>

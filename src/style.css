@@ -4,7 +4,7 @@
   --surface: #FFFFFF;
   --ink: #12151A;
   --ink-soft: #4A525E;
-  --ink-mute: #8A93A0;
+  --ink-mute: #606976;
   --volt: #B9E63D;
   --volt-deep: #9CCB24;
   --accent: #1A5CFF;
@@ -74,7 +74,7 @@ ul { list-style: none; }
 
 .kicker {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -261,7 +261,7 @@ ul { list-style: none; }
   align-items: center;
   gap: 0.4rem;
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--ink-soft);
@@ -362,8 +362,8 @@ ul { list-style: none; }
 .terminal-title {
   margin-left: 0.5rem;
   font-family: var(--mono);
-  font-size: 0.68rem;
-  color: var(--ink-mute);
+  font-size: 0.75rem;
+  color: #8A93A0;
 }
 
 .terminal-body {
@@ -380,12 +380,12 @@ ul { list-style: none; }
   white-space: pre;
 }
 
-.c-comment { color: #5A6472; }
+.c-comment { color: #8A93A0; }
 .c-key { color: #7C9CFF; }
 .c-fn { color: #B9E63D; }
 .c-str { color: #E3B341; }
 .c-num { color: #E88BA4; }
-.c-muted { color: #5A6472; }
+.c-muted { color: #8A93A0; }
 .c-com { color: #8A93A0; }
 
 /* ── Stats strip ── */
@@ -496,13 +496,6 @@ ul { list-style: none; }
 
 .feature-cell:hover { background: var(--canvas); }
 
-.feature-no {
-  font-family: var(--mono);
-  font-size: 0.66rem;
-  font-weight: 600;
-  color: var(--volt-deep);
-}
-
 .feature-cell h3 {
   font-size: 1.05rem;
   font-weight: 600;
@@ -536,8 +529,8 @@ ul { list-style: none; }
   padding: 0.6rem 1rem;
   border-bottom: 1px solid var(--rule-dark);
   font-family: var(--mono);
-  font-size: 0.66rem;
-  color: var(--ink-mute);
+  font-size: 0.75rem;
+  color: #8A93A0;
 }
 
 .code-body {
@@ -680,7 +673,7 @@ ul { list-style: none; }
 
 .price-name {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -744,7 +737,7 @@ ul { list-style: none; }
   border-color: var(--volt);
 }
 
-.email-form input::placeholder { color: #5A6472; }
+.email-form input::placeholder { color: #8A93A0; }
 
 .email-form .btn { padding: 0.85rem 1.6rem; }
 
@@ -757,7 +750,7 @@ ul { list-style: none; }
 .form-note {
   margin-top: 1rem;
   font-size: 0.78rem;
-  color: #5A6472;
+  color: #8A93A0;
 }
 
 /* ── Footer ── */
@@ -790,7 +783,7 @@ ul { list-style: none; }
 
 .footer-desc {
   font-size: 0.85rem;
-  color: #5A6472;
+  color: #8A93A0;
   line-height: 1.6;
   margin: 0.8rem 0 0;
   max-width: 30ch;
@@ -798,11 +791,11 @@ ul { list-style: none; }
 
 .footer-col h4 {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #5A6472;
+  color: #8A93A0;
   margin-bottom: 1.1rem;
 }
 
@@ -839,7 +832,7 @@ ul { list-style: none; }
 
 .footer-copy {
   font-size: 0.75rem;
-  color: #3C444F;
+  color: #717F93;
 }
 
 .gh-link {
@@ -847,7 +840,7 @@ ul { list-style: none; }
   align-items: center;
   gap: 0.4rem;
   font-size: 0.75rem;
-  color: #5A6472;
+  color: #8A93A0;
   transition: color 0.2s;
 }
 
@@ -984,7 +977,7 @@ ul { list-style: none; }
 
 .plan-name {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1129,7 +1122,7 @@ ul { list-style: none; }
 
 .contact-info dt {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
